@@ -46,8 +46,8 @@ Proximity Map and Resources. Features of each tab are outlined below:
 | **Proximity Map (Optional)** | A geospatial search tool that can be used to look up a school or address to identify nearby facilities with lower vaccination coverage. Results are displayed on a map and in a table, and can be downloaded as a PDF, CSV, or Excel file. |
 | **Resources (Optional)** | A tab with resources for using the dashboard including FAQs and links to public health resources. |
 
-It is recommended that users start by getting the core dashboard working before
-adding in the other tabs or additional data. See the [Additional
+It is recommended that users start by following the rest of the directions here and get the core dashboard working before 
+adding in the additional tabs data. See the [Additional
 Features](guides/adding-more.md) guide.
 
 ## Installation
