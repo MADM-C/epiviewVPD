@@ -6,7 +6,7 @@ additional files support optional features described in the [Additional
 Features](adding-more.md) guide.
 
 The instructions use the `app_data` folder and `my_settings.R` file described
-in the [Use your own data](../README.md#use-your-own-data) section of the README. 
+in the [Use your own data](../README.md#create-an-rstudio-project) section of the README. 
 
 For a direct example of the correct format for the data, users can review the 
 artificial data included in the epiviewVPD package. To view these, run the 
