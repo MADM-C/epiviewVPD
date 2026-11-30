@@ -10,6 +10,16 @@ Data](data-format.md) guide.
 This guide uses the `app_data` folder and `my_settings.R` file described in
 [Use your own data](../README.md#use-your-own-data) in the README.
 
+> [!IMPORTANT]
+> The dashboard uses `my_settings.R` only when the file is named in the
+> `run_dashboard()` call. Without `config = "my_settings.R"`, the dashboard
+> uses the template's default settings, and changes made in `my_settings.R`
+> do not appear in the dashboard:
+>
+> ```r
+> run_dashboard(data_dir = "app_data", config = "my_settings.R")
+> ```
+
 - [The settings file](#the-settings-file)
 - [Copy and open the settings file](#copy-and-open-the-settings-file)
 - [Edit the settings file](#edit-the-settings-file)
