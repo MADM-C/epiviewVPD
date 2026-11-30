@@ -37,8 +37,6 @@
 .Renviron
 .env
 
-# pkgdown site
-docs/
 
 # translation temp files
 po/*~
@@ -52,3 +50,9 @@ rsconnect/
 # Dev Ignore
 /app_data
 data_wrangling/
+
+# made and deleted by pkgdown/build-site.R; edit README.md and guides/ instead
+vignettes/
+pkgdown/index.md
+docs-build/
+docs-old/

@@ -6,3 +6,9 @@
 ^data_wrangling$
 ^R/_disable_autoload\.R$
 ^guides$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes$
+^docs-build$
+^docs-old$

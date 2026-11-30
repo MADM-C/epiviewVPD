@@ -1,0 +1,86 @@
+url: https://madm-c.github.io/epiviewVPD/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#1f3864"
+
+home:
+  title: "epiviewVPD: vaccination coverage and surveillance dashboard"
+  sidebar:
+    structure: [toc, links, license, authors]
+  links:
+  - text: Email MADMC
+    href: mailto:madmc@umn.edu
+
+navbar:
+  bg: primary
+  structure:
+    left: [guides, reference]
+    right: [search, github]
+  components:
+    guides:
+      text: Guides
+      menu:
+      - text: Format Data
+        href: articles/data-format.html
+      - text: Configure Settings
+        href: articles/settings.html
+      - text: Additional Features
+        href: articles/adding-more.html
+      - text: Visualizations Without the Interactive Dashboard
+        href: articles/visualizations.html
+      - text: Troubleshooting
+        href: articles/troubleshooting.html
+    reference:
+      text: Functions
+      href: reference/index.html
+    github:
+      icon: fa-github
+      href: https://github.com/MADM-C/epiviewVPD
+      aria-label: GitHub
+
+articles:
+- title: Guides
+  navbar: ~
+  contents:
+  - data-format
+  - settings
+  - adding-more
+  - visualizations
+  - troubleshooting
+
+reference:
+- title: Run the dashboard
+  contents:
+  - run_dashboard
+  - example_data_dir
+  - default_features
+  - read_dashboard_settings
+  - prepare_dashboard_settings
+  - default_settings
+- title: Load data
+  contents:
+  - load_app_data
+  - required_data_layers
+- title: Maps
+  contents:
+  - build_coverage_map
+  - build_cases_map
+  - build_facility_map
+  - build_proximity_map
+- title: Tables and charts
+  contents:
+  - build_coverage_table
+  - build_facility_overview_table
+  - render_cases_gt
+  - plot_epicurve
+  - grade_level_plot
+  - grade_level_table
+  - build_proximity_table
+  - analyze_facility_proximity
+- title: Save to a file
+  contents:
+  - save_map
+  - save_figure
+  - save_table
