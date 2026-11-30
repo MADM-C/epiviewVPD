@@ -24,8 +24,9 @@
 #   - the README's "What's in this repository" section and its "This README
 #     describes how to install..." paragraph are left out
 #   - the README's list of guides is shown as cards, its first paragraph as
-#     a larger introduction followed by a "Start here" box (START_HERE), and
-#     two sections as callout boxes
+#     a larger introduction followed by a GitHub repository button
+#     (GITHUB_BUTTON_TEXT) and a "Start here" box (START_HERE), and two
+#     sections as callout boxes
 #   - GitHub notes ("> [!IMPORTANT]" and the like) are shown as callout boxes
 #   - a guide's list of links to its own sections is left out; the website
 #     shows them in the "On this page" sidebar
@@ -64,6 +65,28 @@ START_HERE <- c(
   "The guides below provide additional detail for these steps and for the",
   "optional features."
 )
+
+# Button on the home page, below the introduction, to the GitHub repository.
+# The address is the navbar's GitHub link in _pkgdown.yml.
+GITHUB_BUTTON_TEXT <- "View the GitHub repository"
+GITHUB_NOTE <- paste(
+  "The code, example data files, and issue reports for epiviewVPD are in",
+  "the GitHub repository."
+)
+
+# Input:  none (reads _pkgdown.yml)
+# Output: HTML lines for the home page's GitHub button
+github_button <- function() {
+  config <- yaml::read_yaml("_pkgdown.yml")
+  url <- config$navbar$components$github$href
+  if (is.null(url)) stop("_pkgdown.yml has no navbar GitHub link (navbar: components: github: href).")
+  c('<div class="ev-repo">',
+    paste0('<a class="btn btn-primary ev-repo-button" href="', url, '">',
+           '<span class="fa-brands fa-github" aria-hidden="true"></span> ',
+           html_escape(GITHUB_BUTTON_TEXT), '</a>'),
+    paste0('<span class="ev-repo-note">', html_escape(GITHUB_NOTE), '</span>'),
+    "</div>")
+}
 
 # Input:  lines of a README or guide
 # Output: the lines with WEBSITE_WORDING applied
@@ -211,7 +234,7 @@ guide_cards <- function(lines) {
 
 # Input:  home page lines
 # Output: the lines with the first paragraph under the title made a larger
-#         introduction, followed by the START_HERE box
+#         introduction, followed by the GitHub button and the START_HERE box
 home_intro <- function(lines) {
   title <- grep("^# ", lines)[1]
   start <- which(nzchar(trimws(lines)) & seq_along(lines) > title)[1]
@@ -219,6 +242,7 @@ home_intro <- function(lines) {
   end <- blank[blank > start][1] - 1
   c(lines[seq_len(start - 1)],
     '<div class="ev-lead">', "", lines[start:end], "", "</div>", "",
+    github_button(), "",
     '<div class="ev-callout ev-start">',
     '<p class="ev-callout-label">Start here</p>', "",
     START_HERE, "", "</div>",

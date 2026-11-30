@@ -36,6 +36,7 @@ navbar:
       text: Functions
       href: reference/index.html
     github:
+      text: GitHub repository
       icon: fa-github
       href: https://github.com/MADM-C/epiviewVPD
       aria-label: GitHub
