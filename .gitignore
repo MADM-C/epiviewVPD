@@ -21,9 +21,6 @@
 # RStudio files
 .Rproj.user/
 
-# produced vignettes
-vignettes/*.html
-vignettes/*.pdf
 
 # OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
 .httr-oauth
@@ -40,8 +37,6 @@ vignettes/*.pdf
 .Renviron
 .env
 
-# pkgdown site
-docs/
 
 # translation temp files
 po/*~
@@ -55,3 +50,9 @@ rsconnect/
 # Dev Ignore
 /app_data
 data_wrangling/
+
+# made and deleted by pkgdown/build-site.R; edit README.md and guides/ instead
+vignettes/
+pkgdown/index.md
+docs-build/
+docs-old/

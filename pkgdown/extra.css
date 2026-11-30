@@ -1,0 +1,175 @@
+/* Look of the guide website. The classes starting with ev- are added to the
+   home page by pkgdown/build-site.R; the rest restyle pkgdown's own pages. */
+
+/* --- Home page introduction --- */
+
+.ev-lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+
+/* --- Guide cards --- */
+
+.ev-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+/* Each card sits in its own paragraph; let the card fill it */
+.ev-steps > p {
+  display: flex;
+  margin: 0;
+}
+
+.ev-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--bs-border-color);
+  border-top: 4px solid var(--bs-primary);
+  border-radius: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.ev-card:hover,
+.ev-card:focus {
+  color: inherit;
+  border-color: var(--bs-primary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.ev-badge {
+  align-self: flex-start;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+  background: var(--bs-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ev-badge-optional {
+  background: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
+}
+
+.ev-card-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.ev-card-text {
+  font-size: 0.92rem;
+  color: var(--bs-secondary-color);
+}
+
+/* --- Callout boxes --- */
+
+.ev-callout {
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+  border-left: 4px solid var(--bs-primary);
+  border-radius: 0.25rem;
+  background: var(--bs-tertiary-bg);
+}
+
+/* GitHub-style notes from the guides ("> [!IMPORTANT]" and the like) */
+.ev-callout-label {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+  color: var(--bs-primary);
+}
+
+/* "Start here" box on the home page: stronger than the other callouts */
+.ev-start {
+  border: 1px solid var(--bs-primary);
+  border-left-width: 6px;
+  background: #eef2f9;
+  padding: 1.1rem 1.3rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.ev-start .ev-callout-label {
+  font-size: 1rem;
+}
+
+.ev-start ol {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.ev-start li {
+  margin-bottom: 0.3rem;
+}
+
+.ev-callout-important,
+.ev-callout-warning,
+.ev-callout-caution {
+  border-left-color: #b45309;
+  background: #fff7ed;
+}
+
+.ev-callout-important .ev-callout-label,
+.ev-callout-warning .ev-callout-label,
+.ev-callout-caution .ev-callout-label {
+  color: #b45309;
+}
+
+.ev-callout pre {
+  background: var(--bs-body-bg);
+}
+
+.ev-callout > :last-child,
+.ev-callout ul:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Headings, tables, code, screenshots (every page) --- */
+
+main h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--bs-border-color);
+}
+
+main table {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+/* Bootstrap colors table cells through its --bs-table-* variables */
+main .table thead th {
+  --bs-table-bg: var(--bs-primary);
+  --bs-table-color: #fff;
+  border-bottom: none;
+}
+
+main .table tbody tr:nth-child(even) > * {
+  --bs-table-bg: var(--bs-tertiary-bg);
+}
+
+main pre {
+  border-left: 4px solid var(--bs-primary);
+}
+
+/* Screenshots: light frame and shadow so white tab backgrounds don't blend
+   into the page. */
+main .float img {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
