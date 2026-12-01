@@ -92,6 +92,20 @@
   color: var(--bs-primary);
 }
 
+/* GitHub button on the home page, below the introduction */
+/* pandoc puts the button and note in one <p> */
+.ev-repo p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.ev-repo-note {
+  color: var(--bs-secondary-color);
+}
+
 /* "Start here" box on the home page: stronger than the other callouts */
 .ev-start {
   border: 1px solid var(--bs-primary);
