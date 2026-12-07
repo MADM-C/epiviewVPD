@@ -51,7 +51,7 @@ rsconnect/
 /app_data
 data_wrangling/
 
-# made and deleted by pkgdown/build-site.R; edit README.md and guides/ instead
+# made and deleted by pkgdown/build-site.R; edit pkgdown/home.md, guides/ and pkgdown/pages/ instead
 vignettes/
 pkgdown/index.md
 docs-build/

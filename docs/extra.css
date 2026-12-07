@@ -1,5 +1,7 @@
-/* Look of the guide website. The classes starting with ev- are added to the
-   home page by pkgdown/build-site.R; the rest restyle pkgdown's own pages. */
+/* Look of the guide website. The classes starting with ev- are used in
+   pkgdown/home.md (ev-lead, ev-repo, ev-callout, ev-start) or added by
+   pkgdown/build-site.R (guide cards, GitHub note boxes); the rest restyle
+   pkgdown's own pages. */
 
 /* --- Home page introduction --- */
 
