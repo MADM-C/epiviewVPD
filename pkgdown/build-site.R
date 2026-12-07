@@ -49,7 +49,7 @@ GUIDE_BADGES <- c(
   "data-format" = "Guide",
   "settings" = "Guide",
   "adding-more" = "Optional",
-  "visualizations" = "Optional",
+  "visualizations" = "Guide",
   "troubleshooting" = "Help"
 )
 
@@ -160,7 +160,9 @@ html_escape <- function(x) {
 
 # Input:  home page lines
 # Output: the lines with the bulleted list of guides
-#         ("- **[Title](articles/name.html):** what it covers") as cards
+#         ("- **[Title](articles/name.html):** what it covers") as cards.
+#         An item may link to a section of the home page instead
+#         ("- **[Title](#section):** ..."); its card is labeled "Optional".
 guide_cards <- function(lines) {
   item <- "^- \\*\\*\\[.*\\]\\(articles/"
   start <- grep(item, lines)[1]
@@ -175,15 +177,17 @@ guide_cards <- function(lines) {
     else items[length(items)] <- paste(items[length(items)], line)
   }
   parts <- regmatches(items, regexec(
-    "^- \\*\\*\\[(.+?)\\]\\(articles/([a-z-]+)\\.html\\):\\*\\* (.+)$", items))
+    "^- \\*\\*\\[(.+?)\\]\\((articles/[a-z-]+\\.html|#[a-z0-9-]+)\\):\\*\\* (.+)$", items))
 
   cards <- vapply(parts, function(p) {
     if (length(p) != 4) stop("Couldn't read the guide list in pkgdown/home.md: ", items[1])
-    badge <- if (p[3] %in% names(GUIDE_BADGES)) GUIDE_BADGES[[p[3]]] else "Guide"
+    name <- sub("^articles/(.*)\\.html$", "\\1", p[3])
+    badge <- if (startsWith(p[3], "#")) "Optional"
+             else if (name %in% names(GUIDE_BADGES)) GUIDE_BADGES[[name]] else "Guide"
     badge_class <- if (badge %in% c("Optional", "Help")) "ev-badge ev-badge-optional" else "ev-badge"
     text <- p[4]
     text <- paste0(toupper(substr(text, 1, 1)), substring(text, 2))
-    paste0('<a class="ev-card" href="articles/', p[3], '.html">',
+    paste0('<a class="ev-card" href="', p[3], '">',
            '<span class="', badge_class, '">', badge, '</span>',
            '<span class="ev-card-title">', html_escape(p[2]), '</span>',
            '<span class="ev-card-text">', html_escape(text), '</span></a>')

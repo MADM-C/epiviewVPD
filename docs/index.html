@@ -73,6 +73,13 @@
 <div class="ev-repo">
 <p><a href="https://github.com/MADM-C/epiviewVPD" class="external-link btn btn-primary ev-repo-button"><span class="fa-brands fa-github" aria-hidden="true"></span> View the GitHub repository</a> <span class="ev-repo-note">The code, example data files, and issue reports for epiviewVPD are in the GitHub repository.</span></p>
 </div>
+<div class="ev-callout">
+<p class="ev-callout-label">
+Who should use epiviewVPD?
+</p>
+<p>epiviewVPD is primarily designed for state and local public health staff who work with school vaccination coverage and VPD surveillance data, but the package is available to anyone.</p>
+<p>Using epiviewVPD requires R, RStudio, and data saved as CSV files. A GitHub account is not required; each step on this page is R code that can be copied into the R Console.</p>
+</div>
 <div class="ev-callout ev-start">
 <p class="ev-callout-label">
 Start here
@@ -82,61 +89,22 @@ Start here
 <li>
 <strong><a href="#installation">Installation</a>:</strong> check the requirements and install epiviewVPD.</li>
 <li>
-<strong><a href="#try-the-artificial-data">Try the artificial data</a>:</strong> run the core dashboard with the artificial data included in the package.</li>
+<strong><a href="#try-epiviewvpd-with-artificial-data">Try epiviewVPD with artificial data</a>:</strong> build and save a map and a table using the artificial data included in the package.</li>
 <li>
-<strong><a href="#use-your-own-data">Use your own data</a>:</strong> add your data files, configure the settings file, and run the dashboard with your data.</li>
+<strong><a href="#use-your-own-data">Use your own data</a>:</strong> add your data files and build the same visualizations with your data.</li>
 </ol>
-<p>The guides below provide additional detail for these steps and for the optional features.</p>
+<p>The <a href="#the-interactive-dashboard-optional">interactive dashboard</a> is optional. The guides below provide additional detail for these steps and for the optional features.</p>
 </div>
 <div class="ev-steps">
 <p><a class="ev-card" href="articles/data-format.html"><span class="ev-badge">Guide</span><span class="ev-card-title">Format Data</span><span class="ev-card-text">Prepare and format your data files for use in epiviewVPD.</span></a></p>
+<p><a class="ev-card" href="articles/visualizations.html"><span class="ev-badge">Guide</span><span class="ev-card-title">Visualizations Without the Interactive Dashboard</span><span class="ev-card-text">Build each map, chart, and table and save as standalone files, separate from the dashboard.</span></a></p>
+<p><a class="ev-card" href="#the-interactive-dashboard-optional"><span class="ev-badge ev-badge-optional">Optional</span><span class="ev-card-title">Interactive Dashboard</span><span class="ev-card-text">Run the interactive dashboard with your data and add optional tabs and data layers.</span></a></p>
 <p><a class="ev-card" href="articles/settings.html"><span class="ev-badge">Guide</span><span class="ev-card-title">Configure Settings</span><span class="ev-card-text">Edit the settings file to set your state, enable optional features, and change the dashboard text and appearance.</span></a></p>
 <p><a class="ev-card" href="articles/adding-more.html"><span class="ev-badge ev-badge-optional">Optional</span><span class="ev-card-title">Additional Features</span><span class="ev-card-text">Extend the dashboard with child care programs, grade-level coverage, school districts, and other available data layers.</span></a></p>
-<p><a class="ev-card" href="articles/visualizations.html"><span class="ev-badge ev-badge-optional">Optional</span><span class="ev-card-title">Visualizations Without the Interactive Dashboard</span><span class="ev-card-text">Build each map, chart, and table and save as standalone files, separate from the dashboard.</span></a></p>
 <p><a class="ev-card" href="articles/troubleshooting.html"><span class="ev-badge ev-badge-optional">Help</span><span class="ev-card-title">Troubleshooting</span><span class="ev-card-text">Resolve installation and data errors, interpret warnings, and get help.</span></a></p>
 </div>
 <div class="float">
 <img src="reference/figures/dashboard-coverage.jpg" alt="The Dashboard tab with the artificial data"><div class="figcaption">The Dashboard tab with the artificial data</div>
-</div>
-<div class="section level2">
-<h2 id="whats-in-the-interactive-dashboard">What’s in the interactive dashboard<a class="anchor" aria-label="anchor" href="#whats-in-the-interactive-dashboard"></a>
-</h2>
-<p>epiviewVPD starts with a <strong>core dashboard</strong> that has three tabs: About, Dashboard, and Summary Figures. Users have the option to add two more tabs: Proximity Map and Resources. Features of each tab are outlined below:</p>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr>
-<th>Dashboard Tab</th>
-<th>What it displays</th>
-</tr></thead>
-<tbody>
-<tr>
-<td><strong>About</strong></td>
-<td>An explanation of what the dashboard shows, definitions, and notes about the data. Users have the option to write specific text for this page in the settings file.</td>
-</tr>
-<tr>
-<td><strong>Dashboard</strong></td>
-<td>A state-level map of vaccination coverage and historical cases by county, with filters for year. Users can select a county to zoom in and view the schools within that county.</td>
-</tr>
-<tr>
-<td><strong>Summary Figures</strong></td>
-<td>A table of school vaccination coverage for a selected county with a figure and table displaying historical cases by year and age group. Users can download vaccination and case data summaries as standalone reports.</td>
-</tr>
-<tr>
-<td><strong>Proximity Map (Optional)</strong></td>
-<td>A geospatial search tool that can be used to look up a school or address to identify nearby facilities with lower vaccination coverage. Results are displayed on a map and in a table, and can be downloaded as a PDF, CSV, or Excel file.</td>
-</tr>
-<tr>
-<td><strong>Resources (Optional)</strong></td>
-<td>A tab with resources for using the dashboard including FAQs and links to public health resources.</td>
-</tr>
-</tbody>
-</table>
-<div class="ev-callout">
-<p>It is recommended that users start by following the rest of the directions here and get the core dashboard working before adding in the additional tabs data. See the <a href="articles/adding-more.html">Additional Features</a> guide.</p>
-</div>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -146,9 +114,26 @@ Start here
 </h3>
 <ul>
 <li>R version 4.5 or newer. epiviewVPD may not install on older versions of R.</li>
-<li>An internet connection is required to install the package, draw the background maps, and download your state’s county boundaries the first time the dashboard runs.</li>
+<li>An internet connection is required to install the package, draw the background maps, and download your state’s county boundaries the first time your data is loaded.</li>
 <li>RStudio is recommended because it includes Pandoc, which is required to download reports from the dashboard.</li>
 </ul>
+<div class="ev-callout">
+<p class="ev-callout-label">
+New to R?
+</p>
+<p>The following resources, from outside the epiviewVPD team, describe how to install and maintain R and RStudio:</p>
+<ul>
+<li>
+<a href="https://rstudio-education.github.io/hopr/starting.html" class="external-link">Installing R and RStudio</a>, from <em>Hands-On Programming with R</em>
+</li>
+<li>
+<a href="https://rstats.wtf/maintaining-r" class="external-link">Updating R and R packages</a>, from <em>What They Forgot to Teach You About R</em>
+</li>
+<li>
+<a href="https://remotes.r-lib.org/" class="external-link">Installing R packages from GitHub</a>, from the documentation for the remotes package</li>
+<li>Downloads: <a href="https://cran.r-project.org/" class="external-link">R</a> (CRAN) and <a href="https://posit.co/download/rstudio-desktop/" class="external-link">RStudio Desktop</a> (Posit)</li>
+</ul>
+</div>
 </div>
 <div class="section level3">
 <h3 id="install-epiviewvpd">Install epiviewVPD<a class="anchor" aria-label="anchor" href="#install-epiviewvpd"></a>
@@ -157,24 +142,40 @@ Start here
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"MADM-C/epiviewVPD"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
-<p>The first line installs remotes, a tool for installing R packages from GitHub. The second installs epiviewVPD and all additional R packages needed for epiviewVPD to run. The first install can take several minutes if none of the required R packages have been previously installed. If prompted to install packages from source, enter <code>no</code>.</p>
+<p>The first line installs remotes, a tool for installing R packages from GitHub; a GitHub account is not required. The second installs epiviewVPD and all additional R packages needed for epiviewVPD to run. The first install can take several minutes if none of the required R packages have been previously installed. If prompted to install packages from source, enter <code>no</code>.</p>
 <p>To update epiviewVPD, rerun the <code>install_github()</code> command. For installation errors, see <a href="articles/troubleshooting.html#installation">Installation</a> in the Troubleshooting guide.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="try-the-artificial-data">Try the artificial data<a class="anchor" aria-label="anchor" href="#try-the-artificial-data"></a>
+<h2 id="try-epiviewvpd-with-artificial-data">Try epiviewVPD with artificial data<a class="anchor" aria-label="anchor" href="#try-epiviewvpd-with-artificial-data"></a>
 </h2>
-<p>Artificial data is included in the epiviewVPD package and can be used to test various package functions. All of the artificial data is randomly generated, including the state and county boundaries. In the R Console, run:</p>
+<p>Artificial data is included in the epiviewVPD package and can be used to test various package functions. All of the artificial data is randomly generated, including the state and county boundaries. In the R Console, run the following code to load the artificial data and display a map of county vaccination coverage and a table of school vaccination coverage:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span>data_dir <span class="op">=</span> <span class="fu"><a href="reference/example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/load_app_data.html">load_app_data</a></span><span class="op">(</span><span class="fu"><a href="reference/example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/build_coverage_map.html">build_coverage_map</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/build_coverage_table.html">build_coverage_table</a></span><span class="op">(</span>schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>, table_type <span class="op">=</span> <span class="st">"school"</span><span class="op">)</span></span></code></pre></div>
+<p>The map and table open in the RStudio Viewer pane.</p>
+<p>Maps and tables save as HTML files; charts are saved as PNG files. The following code saves the map and table in a folder named <code>outputs</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"outputs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">coverage_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/build_coverage_map.html">build_coverage_map</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/save_map.html">save_map</a></span><span class="op">(</span><span class="va">coverage_map</span>, <span class="st">"outputs/coverage-map.html"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">coverage_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/build_coverage_table.html">build_coverage_table</a></span><span class="op">(</span>schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>, table_type <span class="op">=</span> <span class="st">"school"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/save_table.html">save_table</a></span><span class="op">(</span><span class="va">coverage_table</span>, <span class="st">"outputs/school-coverage.html"</span><span class="op">)</span></span></code></pre></div>
+<p>A saved map also creates a companion folder, such as <code>coverage-map_files</code>. Keep the HTML file and companion folder together so the map displays correctly. The <a href="articles/visualizations.html">Visualizations Without the Interactive Dashboard</a> guide describes the other maps, charts, and tables, including historical case maps and case counts by year.</p>
+<p>To view the artificial data in the core dashboard instead, run:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span>data_dir <span class="op">=</span> <span class="fu"><a href="reference/example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>The dashboard opens in a new window. To stop the dashboard, press <strong>Esc</strong> in the R Console or click <strong>Stop</strong>.</p>
-<p>The core dashboard includes county and school vaccination coverage, historical case data, summary figures, and an About tab. To view the optional features with the artificial data (such as the Proximity Map), see <a href="articles/adding-more.html#view-the-full-dashboard">View the full dashboard</a> in the Additional Features guide.</p>
 </div>
 <div class="section level2">
 <h2 id="use-your-own-data">Use your own data<a class="anchor" aria-label="anchor" href="#use-your-own-data"></a>
 </h2>
-<p>Running the dashboard with your own data requires you to follow the data formatting guidelines required by the package and for you to edit/update the settings file. The two guides below include additional information and guidance on how to do both of those steps, while this page provides the broader setup steps.</p>
+<p>Using epiviewVPD with your own data requires you to follow the data formatting guidelines required by the package. Running the interactive dashboard also requires you to edit/update the settings file. The two guides below include additional information and guidance on how to do both of those steps, while this page provides the broader setup steps.</p>
 <ol style="list-style-type: decimal">
 <li>
 <strong><a href="articles/data-format.html">Format Data</a>:</strong> save your data as CSV files with the file names, variables, and values that epiviewVPD requires.</li>
@@ -184,7 +185,7 @@ Start here
 <div class="section level3">
 <h3 id="create-an-rstudio-project">Create an RStudio project<a class="anchor" aria-label="anchor" href="#create-an-rstudio-project"></a>
 </h3>
-<p>Create an RStudio project for the dashboard (<strong>File &gt; New Project</strong>). The project directory will serve as the working directory for the data files and the settings file.</p>
+<p>Create an RStudio project for your work with epiviewVPD (<strong>File &gt; New Project</strong>). The project directory will serve as the working directory for the data files and the settings file.</p>
 </div>
 <div class="section level3">
 <h3 id="add-data-files">Add data files<a class="anchor" aria-label="anchor" href="#add-data-files"></a>
@@ -229,19 +230,31 @@ Start here
 <p>If working in Excel, save each sheet with <strong>File &gt; Save As &gt; CSV UTF-8</strong>. Excel drops leading zeros from codes like <code>01001</code>, so check <code>county_fips</code> before saving.</p>
 </div>
 <div class="section level3">
+<h3 id="build-visualizations-with-your-own-data">Build visualizations with your own data<a class="anchor" aria-label="anchor" href="#build-visualizations-with-your-own-data"></a>
+</h3>
+<p>In the R Console, run the code below, replacing <code>"WI"</code> with your state’s two-letter code. epiviewVPD uses the state to download county boundaries from the U.S. Census.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/load_app_data.html">load_app_data</a></span><span class="op">(</span><span class="st">"app_data"</span>, geography <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>state <span class="op">=</span> <span class="st">"WI"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/build_coverage_map.html">build_coverage_map</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/build_coverage_table.html">build_coverage_table</a></span><span class="op">(</span>schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>, table_type <span class="op">=</span> <span class="st">"school"</span><span class="op">)</span></span></code></pre></div>
+<p>The code for saving visualizations in <a href="#try-epiviewvpd-with-artificial-data">Try epiviewVPD with artificial data</a> also works with your own data. A settings file is not required for visualizations. To apply the colors and labels from a settings file, see <a href="articles/visualizations.html#use-your-own-data">Use your own data</a> in the Visualizations guide.</p>
+</div>
+<div class="section level3">
 <h3 id="configure-settings">Configure settings<a class="anchor" aria-label="anchor" href="#configure-settings"></a>
 </h3>
-<p>Run the R code below in the R Console to copy the settings template to the project directory and open it:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The settings file is required to run the interactive dashboard. Run the R code below in the R Console to copy the settings template to the project directory and open it:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.copy</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"config"</span>, <span class="st">"template.R"</span>, package <span class="op">=</span> <span class="st">"epiviewVPD"</span><span class="op">)</span>, <span class="st">"my_settings.R"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/file.edit.html" class="external-link">file.edit</a></span><span class="op">(</span><span class="st">"my_settings.R"</span><span class="op">)</span></span></code></pre></div>
 <p>In <code>my_settings.R</code>, locate the <code>geography</code> setting:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># In my_settings.R:</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>geography <span class="ot">=</span> <span class="fu">list</span>(<span class="at">state =</span> <span class="cn">NULL</span>, <span class="at">district_type =</span> <span class="st">"unified"</span>),</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># In my_settings.R:</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>geography <span class="ot">=</span> <span class="fu">list</span>(<span class="at">state =</span> <span class="cn">NULL</span>, <span class="at">district_type =</span> <span class="st">"unified"</span>),</span></code></pre></div>
 <p>Replace <code>NULL</code> with your state’s two-letter code in quotes, then save the file:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># In my_settings.R:</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>geography <span class="ot">=</span> <span class="fu">list</span>(<span class="at">state =</span> <span class="st">"WI"</span>, <span class="at">district_type =</span> <span class="st">"unified"</span>),</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># In my_settings.R:</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>geography <span class="ot">=</span> <span class="fu">list</span>(<span class="at">state =</span> <span class="st">"WI"</span>, <span class="at">district_type =</span> <span class="st">"unified"</span>),</span></code></pre></div>
 <p>The dashboard downloads county boundaries from the U.S. Census the first time it runs, so an internet connection is required.</p>
 <p>The settings file also controls the dashboard title, footer, and text on the About tab. These settings are optional. Settings marked <code>CHANGE</code> are the ones most states will want to update. The <a href="articles/settings.html">Configure Settings</a> guide describes the available settings and how to edit the file.</p>
 <p>At this point, the project directory should have the following file organization:</p>
@@ -253,31 +266,60 @@ Start here
     ├── schools.csv
     └── cases.csv</code></pre>
 </div>
+</div>
+<div class="section level2">
+<h2 id="the-interactive-dashboard-optional">The interactive dashboard (optional)<a class="anchor" aria-label="anchor" href="#the-interactive-dashboard-optional"></a>
+</h2>
+<p>The epiviewVPD interactive dashboard displays the maps, charts, and tables in a single application that users can explore by county and year. It starts with a <strong>core dashboard</strong> that has three tabs: About, Dashboard, and Summary Figures. Users have the option to add two more tabs: Proximity Map and Resources. Features of each tab are outlined below:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Dashboard Tab</th>
+<th>What it displays</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>About</strong></td>
+<td>An explanation of what the dashboard shows, definitions, and notes about the data. Users have the option to write specific text for this page in the settings file.</td>
+</tr>
+<tr>
+<td><strong>Dashboard</strong></td>
+<td>A state-level map of vaccination coverage and historical cases by county, with filters for year. Users can select a county to zoom in and view the schools within that county.</td>
+</tr>
+<tr>
+<td><strong>Summary Figures</strong></td>
+<td>A table of school vaccination coverage for a selected county with a figure and table displaying historical cases by year and age group. Users can download vaccination and case data summaries as standalone reports.</td>
+</tr>
+<tr>
+<td><strong>Proximity Map (Optional)</strong></td>
+<td>A geospatial search tool that can be used to look up a school or address to identify nearby facilities with lower vaccination coverage. Results are displayed on a map and in a table, and can be downloaded as a PDF, CSV, or Excel file.</td>
+</tr>
+<tr>
+<td><strong>Resources (Optional)</strong></td>
+<td>A tab with resources for using the dashboard including FAQs and links to public health resources.</td>
+</tr>
+</tbody>
+</table>
 <div class="section level3">
 <h3 id="run-the-dashboard">Run the dashboard<a class="anchor" aria-label="anchor" href="#run-the-dashboard"></a>
 </h3>
-<p>In the R Console, run:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>After <a href="#configure-settings">configuring the settings file</a>, run the following in the R Console:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span>data_dir <span class="op">=</span> <span class="st">"app_data"</span>, config <span class="op">=</span> <span class="st">"my_settings.R"</span><span class="op">)</span></span></code></pre></div>
 <p>If data validation fails, see <a href="articles/troubleshooting.html#data-errors">Data errors</a> in the Troubleshooting guide for common messages and what to do.</p>
 <p>To run the dashboard in a later session, open the project and run:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span>data_dir <span class="op">=</span> <span class="st">"app_data"</span>, config <span class="op">=</span> <span class="st">"my_settings.R"</span><span class="op">)</span></span></code></pre></div>
 <p>To update the dashboard data, replace the files in <code>app_data</code> and rerun the same code.</p>
+<p>To view the optional features with the artificial data (such as the Proximity Map), see <a href="articles/adding-more.html#view-the-full-dashboard">View the full dashboard</a> in the Additional Features guide.</p>
+<div class="ev-callout">
+<p>It is recommended that users start by following the rest of the directions here and get the core dashboard working before adding in the additional tabs data. See the <a href="articles/adding-more.html">Additional Features</a> guide.</p>
 </div>
 </div>
-<div class="section level2">
-<h2 id="visualizations-without-the-interactive-dashboard">Visualizations without the interactive dashboard<a class="anchor" aria-label="anchor" href="#visualizations-without-the-interactive-dashboard"></a>
-</h2>
-<p>For users who are not interested in an interactive dashboard, each map, chart, and table can be built in R and saved as a standalone file outside of the dashboard.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
-<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/load_app_data.html">load_app_data</a></span><span class="op">(</span><span class="fu"><a href="reference/example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/build_coverage_map.html">build_coverage_map</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_epicurve.html">plot_epicurve</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">cases</span>, counties <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span></code></pre></div>
-<p>See <a href="articles/visualizations.html">Visualizations Without the Interactive Dashboard</a> for the full list of visualization functions and for instructions on how to use your own data.</p>
 </div>
 <div class="section level2">
 <h2 id="questions-or-problems">Questions or problems?<a class="anchor" aria-label="anchor" href="#questions-or-problems"></a>
@@ -292,6 +334,11 @@ Start here
 </li>
 </ul>
 </div>
+</div>
+<div class="section level2">
+<h2 id="how-to-cite">How to cite<a class="anchor" aria-label="anchor" href="#how-to-cite"></a>
+</h2>
+<p>PLACEHOLDER for future citation/funding mention</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
