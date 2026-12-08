@@ -49,7 +49,7 @@ GUIDE_BADGES <- c(
   "data-format" = "Guide",
   "settings" = "Guide",
   "adding-more" = "Optional",
-  "visualizations" = "Optional",
+  "visualizations" = "Guide",
   "troubleshooting" = "Help"
 )
 

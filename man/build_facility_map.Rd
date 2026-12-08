@@ -44,3 +44,15 @@ A Leaflet htmlwidget.
 \description{
 Build a facility coverage map for a selected county or district
 }
+\examples{
+data <- load_app_data(example_data_dir())
+
+# Map the schools in one county without downloading background tiles.
+build_facility_map(
+  schools = data$schools,
+  counties = data$counties,
+  selected_county = "Abbotsmere",
+  point_type = "Schools",
+  settings = list(map = list(basemap = NULL))
+)
+}

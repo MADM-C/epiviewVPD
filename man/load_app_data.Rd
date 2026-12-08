@@ -40,3 +40,10 @@ layers. The cases table has the missing_records setting attached.
 \description{
 Load data for selected dashboard visualizations
 }
+\examples{
+data <- load_app_data(example_data_dir())
+
+# Preview the county and school names.
+head(data$counties$county_name)
+head(data$schools$school_name)
+}

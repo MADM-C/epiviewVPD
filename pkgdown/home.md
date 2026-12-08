@@ -47,6 +47,18 @@ with the Minnesota Department of Health.
 [The code, example data files, and issue reports for epiviewVPD are in the GitHub repository.]{.ev-repo-note}
 :::
 
+::: ev-callout
+<p class="ev-callout-label">Who should use epiviewVPD?</p>
+
+epiviewVPD is primarily designed for state and local public health staff who
+work with school vaccination coverage and VPD surveillance data, but the
+package is available to anyone.
+
+epiviewVPD requires R 4.5 or newer. RStudio is recommended. You can try the
+package with the included artificial data or use CSV files with your own data.
+A GitHub account is not required to install the R package.
+:::
+
 ::: {.ev-callout .ev-start}
 <p class="ev-callout-label">Start here</p>
 
@@ -54,7 +66,7 @@ New users should complete the following steps on this page, in order,
 before using the separate guides:
 
 1. **[Installation](#installation):** check the requirements and install epiviewVPD.
-2. **[Try the artificial data](#try-the-artificial-data):** run the core dashboard
+2. **[Try epiviewVPD with artificial data](#try-epiviewvpd-with-artificial-data):** run the core dashboard
    with the artificial data included in the package.
 3. **[Use your own data](#use-your-own-data):** add your data files, configure the
    settings file, and run the dashboard with your data.
@@ -65,15 +77,15 @@ optional features.
 
 - **[Format Data](guides/data-format.md):** prepare and format your data files
   for use in epiviewVPD.
+- **[Visualizations Without the Interactive
+  Dashboard](guides/visualizations.md):** build each map, chart, and table and
+  save as standalone files, separate from the dashboard.
 - **[Configure Settings](guides/settings.md):** edit the settings file to set
   your state, enable optional features, and change the dashboard text and
   appearance.
 - **[Additional Features](guides/adding-more.md):** extend the dashboard with
   child care programs, grade-level coverage, school districts, and other available data
   layers.
-- **[Visualizations Without the Interactive
-  Dashboard](guides/visualizations.md):** build each map, chart, and table and
-  save as standalone files, separate from the dashboard.
 - **[Troubleshooting](guides/troubleshooting.md):** resolve installation and
   data errors, interpret warnings, and get help.
 
@@ -111,6 +123,22 @@ Features](guides/adding-more.md) guide.
 - RStudio is recommended because it includes Pandoc, which is required to
   download reports from the dashboard.
 
+::: ev-callout
+<p class="ev-callout-label">New to R?</p>
+
+The following resources, from outside the epiviewVPD team, describe how to
+install and maintain R and RStudio:
+
+- [Installing R and RStudio](https://rstudio-education.github.io/hopr/starting.html),
+  from *Hands-On Programming with R*
+- [Updating R and R packages](https://rstats.wtf/maintaining-r), from *What
+  They Forgot to Teach You About R*
+- [Installing R packages from GitHub](https://remotes.r-lib.org/), from the
+  documentation for the remotes package
+- Downloads: [R](https://cran.r-project.org/) (CRAN) and
+  [RStudio Desktop](https://docs.posit.co/ide/user/download.html) (Posit)
+:::
+
 ### Install epiviewVPD
 
 In the R Console, run:
@@ -130,7 +158,7 @@ To update epiviewVPD, rerun the `install_github()` command. For installation
 errors, see [Installation](guides/troubleshooting.md#installation) in the
 Troubleshooting guide.
 
-## Try the artificial data
+## Try epiviewVPD with artificial data
 
 Artificial data is included in the epiviewVPD package and can be used to test
 various package functions. All of the artificial data is randomly generated,
@@ -152,10 +180,10 @@ Additional Features guide.
 
 ## Use your own data
 
-Running the dashboard with your own data requires you to follow the data formatting guidelines required by the 
-package and for you to edit/update the settings file. The two guides below include
-additional information and guidance on how to do both of those steps, while this page provides the broader 
-setup steps. 
+Using epiviewVPD with your own data requires you to follow the data formatting
+guidelines required by the package. To set up the interactive dashboard, also
+prepare a settings file. The two guides below provide more detail for these
+steps.
 
 1. **[Format Data](guides/data-format.md):** save your data as CSV files with
    the file names, variables, and values that epiviewVPD requires.
@@ -165,9 +193,9 @@ setup steps.
 
 ### Create an RStudio project
 
-Create an RStudio project for the dashboard (**File > New Project**). The
-project directory will serve as the working directory for the data files and
-the settings file.
+Create an RStudio project for your work with epiviewVPD (**File > New Project**).
+The project directory will serve as the working directory for the data files
+and the settings file.
 
 ### Add data files
 
@@ -186,6 +214,24 @@ formatting requirements.
 
 If working in Excel, save each sheet with **File > Save As > CSV UTF-8**. Excel drops
 leading zeros from codes like `01001`, so check `county_fips` before saving.
+
+### Build visualizations without the interactive dashboard with your own data
+
+In the R Console, run the code below, replacing `"WI"` with your state's
+two-letter code. epiviewVPD uses the state to download the county boundaries
+from the U.S. Census if you have not supplied a boundary file.
+
+```r
+library(epiviewVPD)
+data <- load_app_data("app_data", geography = list(state = "WI"))
+
+build_coverage_map(data$counties)
+build_coverage_table(schools = data$schools, table_type = "school")
+```
+
+To save the map and table, see [Save visualizations](guides/visualizations.md#save-visualizations)
+in the Visualizations guide. You can build visualizations with the default
+settings or [apply colors and labels from a settings file](guides/visualizations.md#use-your-own-data).
 
 ### Configure settings
 
