@@ -129,6 +129,17 @@ add_coverage_highlight <- function(map, map_data, selected_id, boundary = c("cou
 #' @param selected_id Optional school or facility ID to highlight. Prefix an
 #'   ambiguous ID with `school:` or `facility:` to choose its type.
 #' @return A Leaflet htmlwidget.
+#' @examples
+#' data <- load_app_data(example_data_dir())
+#'
+#' # Map the schools in one county without downloading background tiles.
+#' build_facility_map(
+#'   schools = data$schools,
+#'   counties = data$counties,
+#'   selected_county = "Abbotsmere",
+#'   point_type = "Schools",
+#'   settings = list(map = list(basemap = NULL))
+#' )
 #' @export
 build_facility_map <- function(schools = NULL, facilities = NULL, counties, districts = NULL,
                                settings = NULL, boundary_type = "county", selected_county = NULL,

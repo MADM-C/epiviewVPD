@@ -99,22 +99,16 @@ instructions on loading your own files.</p>
 <span><span class="co"># Map of historical cases</span></span>
 <span><span class="fu"><a href="../reference/build_cases_map.html">build_cases_map</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">cases</span>, <span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Map of the schools in one county</span></span>
-<span><span class="fu"><a href="../reference/build_facility_map.html">build_facility_map</a></span><span class="op">(</span></span>
-<span>  schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>,</span>
-<span>  counties <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span>,</span>
-<span>  selected_county <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">$</span><span class="va">county_name</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
-<span>  point_type <span class="op">=</span> <span class="st">"Schools"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
 <span><span class="co"># Cases by year, statewide</span></span>
 <span><span class="fu"><a href="../reference/plot_epicurve.html">plot_epicurve</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">cases</span>, counties <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Case summary table, statewide</span></span>
 <span><span class="fu"><a href="../reference/render_cases_gt.html">render_cases_gt</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">cases</span>, counties <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># School coverage table</span></span>
+<span><span class="co"># School coverage table for all supplied counties</span></span>
 <span><span class="fu"><a href="../reference/build_coverage_table.html">build_coverage_table</a></span><span class="op">(</span>schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>, table_type <span class="op">=</span> <span class="st">"school"</span><span class="op">)</span></span></code></pre></div>
+<p>For a map and table for the same county, see <a href="#create-a-school-vaccination-coverage-summary-for-one-county">Create
+a school vaccination coverage summary for one county</a>.</p>
 <p>For function arguments and additional options, use the function’s
 help page (e.g. <code><a href="../reference/build_cases_map.html">?build_cases_map</a></code>). To list the package’s
 documented functions, run:</p>
@@ -143,13 +137,57 @@ together so the map displays correctly.</p>
 <span><span class="fu"><a href="../reference/save_table.html">save_table</a></span><span class="op">(</span><span class="va">coverage_table</span>, <span class="st">"outputs/school-coverage.html"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="create-a-school-vaccination-coverage-summary-for-one-county">Create a school vaccination coverage summary for one county<a class="anchor" aria-label="anchor" href="#create-a-school-vaccination-coverage-summary-for-one-county"></a>
+</h2>
+<p>Load the artificial data and choose a county by name or from the
+school data. Use the same county for the map and the table. When typing
+a county name, match the spelling and capitalization in the data. Run
+<code>sort(unique(data$schools$county_name))</code> to see the available
+names.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_app_data.html">load_app_data</a></span><span class="op">(</span><span class="fu"><a href="../reference/example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Choose a county by name.</span></span>
+<span><span class="va">county</span> <span class="op">&lt;-</span> <span class="st">"Abbotsmere"</span></span>
+<span></span>
+<span><span class="co"># Or remove the # to use the county of the first school in the example data.</span></span>
+<span><span class="co"># county &lt;- data$schools$county_name[1]</span></span>
+<span></span>
+<span><span class="va">school_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_facility_map.html">build_facility_map</a></span><span class="op">(</span></span>
+<span>  schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>,</span>
+<span>  counties <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span>,</span>
+<span>  selected_county <span class="op">=</span> <span class="va">county</span>,</span>
+<span>  point_type <span class="op">=</span> <span class="st">"Schools"</span>,</span>
+<span>  settings <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>map <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>basemap <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">school_map</span></span>
+<span></span>
+<span><span class="va">school_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_coverage_table.html">build_coverage_table</a></span><span class="op">(</span></span>
+<span>  schools <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span>,</span>
+<span>  table_type <span class="op">=</span> <span class="st">"school"</span>,</span>
+<span>  selected_county <span class="op">=</span> <span class="va">county</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">school_table</span></span></code></pre></div>
+<p>The map shows where schools are located and uses color to indicate
+reported vaccination coverage. The table shows each school’s reported
+coverage and enrollment, which are easier to compare side by side. The
+map uses the bundled county boundary with background tiles turned off so
+this example works offline.</p>
+<p>Save both outputs as HTML files:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"outputs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/save_map.html">save_map</a></span><span class="op">(</span><span class="va">school_map</span>, <span class="st">"outputs/county-school-map.html"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/save_table.html">save_table</a></span><span class="op">(</span><span class="va">school_table</span>, <span class="st">"outputs/county-school-coverage.html"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="use-your-own-data">Use your own data<a class="anchor" aria-label="anchor" href="#use-your-own-data"></a>
 </h2>
 <p>Use the <code>app_data</code> folder and <code>my_settings.R</code>
 file described in <a href="../index.html#use-your-own-data">Use your own
 data</a> on the home page. The following code reads the settings and
 passes the relevant values to <code><a href="../reference/load_app_data.html">load_app_data()</a></code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
 <span><span class="va">settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_dashboard_settings.html">read_dashboard_settings</a></span><span class="op">(</span><span class="st">"my_settings.R"</span><span class="op">)</span></span>
 <span></span>
@@ -164,7 +202,7 @@ passes the relevant values to <code><a href="../reference/load_app_data.html">lo
 <p>Build visualizations using the loaded data. Add
 <code>settings = settings</code> to map and chart functions to apply the
 color and labels from your settings file:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/build_coverage_map.html">build_coverage_map</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">counties</span>, settings <span class="op">=</span> <span class="va">settings</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_epicurve.html">plot_epicurve</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">cases</span>, counties <span class="op">=</span> <span class="va">data</span><span class="op">$</span><span class="va">counties</span>, settings <span class="op">=</span> <span class="va">settings</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -173,7 +211,7 @@ color and labels from your settings file:</p>
 </h2>
 <p>These examples use the full artificial data. To use your own data,
 load it as in <a href="#use-your-own-data">Use your own data</a>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">epiviewVPD</span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_app_data.html">load_app_data</a></span><span class="op">(</span><span class="fu"><a href="../reference/example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="st">"full"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">one_school</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">$</span><span class="va">schools</span><span class="op">$</span><span class="va">school_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
@@ -217,7 +255,7 @@ load it as in <a href="#use-your-own-data">Use your own data</a>.</p>
 <span><span class="fu"><a href="../reference/build_proximity_table.html">build_proximity_table</a></span><span class="op">(</span><span class="va">nearby</span><span class="op">$</span><span class="va">low_vaccine_facilities</span>, searched <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>To save a map as PNG, or a table as PNG or PDF, you also need Chrome
 and:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"webshot2"</span>, <span class="st">"chromote"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
@@ -227,7 +265,7 @@ and:</p>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michala Carlson.</p>
+  <p>Developed by MADMC.</p>
 </div>
 
 <div class="pkgdown-footer-right">

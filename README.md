@@ -76,9 +76,10 @@ epiviewVPD to run. The first install can take several minutes if none of the
 required R packages have been previously installed. If prompted to install
 packages from source, enter `no`.
 
-To update epiviewVPD, rerun the `install_github()` command. For installation
-errors, see [Installation](guides/troubleshooting.md#installation) in the
-Troubleshooting guide.
+To update epiviewVPD, restart R and rerun the `install_github()` command before
+running any other code. If epiviewVPD was loaded when it was updated, restart R
+again before using it. For installation errors, see [Installation](guides/troubleshooting.md#installation) in the Troubleshooting 
+guide.
 
 ## Try the artificial data
 
@@ -128,7 +129,7 @@ CSV files:
 |---|---|---|
 | `counties.csv` | County | `county_fips` or `county_name`, `enroll`, `full_vax_pct` |
 | `schools.csv` | School | `school_id`, `school_name`, `latitude`, `longitude`, `enroll`, `full_vax_pct` |
-| `cases.csv` | County, year, and age group | `county_fips` or `county_name`, `year`, `n_cases` |
+| `cases.csv` | County and year | `county_fips` or `county_name`, `year`, `n_cases` |
 
 File and variable names must match exactly, including capitalization. See the
 [Format Data](guides/data-format.md) guide for variable definitions and

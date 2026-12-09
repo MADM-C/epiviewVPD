@@ -19,6 +19,7 @@ For installation instructions and requirements, see
 | Error message | Explanation |
 |---|---|
 | `cannot remove prior installation of package`, or `Permission denied` | A package being updated is in use. Close all R and RStudio windows, reopen RStudio, and run the two installation lines before running any other code. |
+| `Problems in the settings file ... config/template.R` or `could not find function` right after updating epiviewVPD | An older version of epiviewVPD is still loaded in the R session. Restart R and run the code again. |
 | `this R is version ..., package 'epiviewVPD' requires R >= 4.5.0` | Install R version 4.5 or newer. |
 | `dependencies ... are not available for package 'epiviewVPD'` | A required package did not install. Scroll up to the first error message and check whether it appears in this table. If your R version is older than 4.5, install R version 4.5 or newer. You can check your version with `R.version.string`. |
 | `there is no package called 'remotes'` | Run `install.packages("remotes")` first. |

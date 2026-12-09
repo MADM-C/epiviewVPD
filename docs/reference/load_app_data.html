@@ -98,12 +98,29 @@ a blank or withheld count stays unknown under either setting.</p></dd>
 layers. The cases table has the missing_records setting attached.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">load_app_data</span><span class="op">(</span><span class="fu"><a href="example_data_dir.html">example_data_dir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Preview the county and school names.</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">counties</span><span class="op">$</span><span class="va">county_name</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Abbotsmere" "Alderfield" "Alderglade" "Alderhaven" "Aldermere" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] "Alderstead"</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">schools</span><span class="op">$</span><span class="va">school_name</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Wolfbrook Elementary - 6135 Park Dr"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Foxbrook Middle School"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Eagle Bluff High School - 2561 County Rd 12"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] "Glenbrook High School - 7815 Oak St"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "Silverdale Elementary - 4949 County Rd 12"  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] "Glenfield Elementary - 7931 Elm St"         </span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michala Carlson.</p>
+  <p>Developed by MADMC.</p>
 </div>
 
 <div class="pkgdown-footer-right">

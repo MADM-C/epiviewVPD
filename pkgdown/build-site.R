@@ -3,30 +3,32 @@
 # Run from the top folder of the epiviewVPD repository (where DESCRIPTION is):
 #   source("pkgdown/build-site.R")
 #
-# The website does not update by itself. After editing README.md or a guide,
-# rerun this script and commit docs/ together with the edit. To add a guide,
-# list it in the README's guide list, in _pkgdown.yml (under articles: and in
-# the Guides menu), and in GUIDE_BADGES below.
+# The website does not update by itself. After editing the home page, a guide
+# or a website page, rerun this script and commit docs/ together with the
+# edit. To add a guide, list it in the home page's guide list, in
+# _pkgdown.yml (under articles: and in the Guides menu), and in GUIDE_BADGES
+# below. To add a page only the website has, save it as pkgdown/pages/name.md
+# (first line "# Title") and list it in _pkgdown.yml under articles:.
 #
-# Input:  README.md (home page), guides/*.md (one page per guide),
+# Input:  pkgdown/home.md (home page; website only, README.md is not used),
+#         guides/*.md (one page per guide, shared with GitHub),
+#         pkgdown/pages/*.md (pages only the website has, if any),
 #         _pkgdown.yml (menus and page order), pkgdown/extra.css (look),
 #         man/ (function help pages).
 # Output: docs/, the finished website.
 #
-# pkgdown builds guide pages only from .Rmd files in vignettes/, so the guides
-# are copied there as .Rmd for the build, and the README is copied to
-# pkgdown/index.md as the home page. Both copies are deleted afterwards, so
-# edit README.md and guides/, never vignettes/ or pkgdown/index.md.
+# pkgdown builds article pages only from .Rmd files in vignettes/, so the
+# guides and website pages are copied there as .Rmd for the build, and
+# pkgdown/home.md is copied to pkgdown/index.md as the home page. The copies
+# are deleted afterwards, so never edit vignettes/ or pkgdown/index.md.
 #
-# The website copies differ from the GitHub files in a few ways:
-#   - wording that refers to the README refers to the website instead
-#     (WEBSITE_WORDING below); the build stops if "README" is left anywhere
-#   - the README's "What's in this repository" section and its "This README
-#     describes how to install..." paragraph are left out
-#   - the README's list of guides is shown as cards, its first paragraph as
-#     a larger introduction followed by a GitHub repository button
-#     (GITHUB_BUTTON_TEXT) and a "Start here" box (START_HERE), and two
-#     sections as callout boxes
+# The website copies differ from the source files in a few ways:
+#   - in the guides, wording that refers to the README refers to the website
+#     instead (WEBSITE_WORDING below), and links to the README go to the home
+#     page; the build stops if "README" is left anywhere, or if the home page
+#     lacks a section that the home page, a guide or a page links to
+#   - the home page's notes for editors (<!-- ... -->) are left out, and its
+#     list of guides is shown as cards
 #   - GitHub notes ("> [!IMPORTANT]" and the like) are shown as callout boxes
 #   - a guide's list of links to its own sections is left out; the website
 #     shows them in the "On this page" sidebar
@@ -34,7 +36,7 @@
 # The site is built into docs-build/ and replaces docs/ only when the whole
 # build works, so a failed build leaves docs/ as it was.
 
-# Wording changed on the website: text in README.md or guides/ = website text.
+# Wording changed in the guides on the website: text in guides/ = website text.
 WEBSITE_WORDING <- c(
   "This README describes" = "This website describes",
   "while this README provides" = "while this page provides",
@@ -47,48 +49,11 @@ GUIDE_BADGES <- c(
   "data-format" = "Guide",
   "settings" = "Guide",
   "adding-more" = "Optional",
-  "visualizations" = "Optional",
+  "visualizations" = "Guide",
   "troubleshooting" = "Help"
 )
 
-# "Start here" box on the home page, below the introduction (Markdown).
-START_HERE <- c(
-  "New users should complete the following steps on this page, in order,",
-  "before using the separate guides:",
-  "",
-  "1. **[Installation](#installation):** check the requirements and install epiviewVPD.",
-  "2. **[Try the artificial data](#try-the-artificial-data):** run the core dashboard",
-  "   with the artificial data included in the package.",
-  "3. **[Use your own data](#use-your-own-data):** add your data files, configure the",
-  "   settings file, and run the dashboard with your data.",
-  "",
-  "The guides below provide additional detail for these steps and for the",
-  "optional features."
-)
-
-# Button on the home page, below the introduction, to the GitHub repository.
-# The address is the navbar's GitHub link in _pkgdown.yml.
-GITHUB_BUTTON_TEXT <- "View the GitHub repository"
-GITHUB_NOTE <- paste(
-  "The code, example data files, and issue reports for epiviewVPD are in",
-  "the GitHub repository."
-)
-
-# Input:  none (reads _pkgdown.yml)
-# Output: HTML lines for the home page's GitHub button
-github_button <- function() {
-  config <- yaml::read_yaml("_pkgdown.yml")
-  url <- config$navbar$components$github$href
-  if (is.null(url)) stop("_pkgdown.yml has no navbar GitHub link (navbar: components: github: href).")
-  c('<div class="ev-repo">',
-    paste0('<a class="btn btn-primary ev-repo-button" href="', url, '">',
-           '<span class="fa-brands fa-github" aria-hidden="true"></span> ',
-           html_escape(GITHUB_BUTTON_TEXT), '</a>'),
-    paste0('<span class="ev-repo-note">', html_escape(GITHUB_NOTE), '</span>'),
-    "</div>")
-}
-
-# Input:  lines of a README or guide
+# Input:  lines of a guide
 # Output: the lines with WEBSITE_WORDING applied
 website_wording <- function(lines) {
   for (from in names(WEBSITE_WORDING)) {
@@ -104,51 +69,48 @@ check_no_readme <- function(lines, file) {
   left <- grep("README", text)
   if (length(left)) {
     stop(file, " still mentions the README on the website (line ",
-         paste(left, collapse = ", "), "). Add the wording to ",
-         "WEBSITE_WORDING in pkgdown/build-site.R.", call. = FALSE)
+         paste(left, collapse = ", "), "). In a guide, add the wording to ",
+         "WEBSITE_WORDING in pkgdown/build-site.R; elsewhere, reword it.",
+         call. = FALSE)
   }
 }
 
-# Input:  lines, and the heading text of a "## " section
-# Output: the lines without that section (up to the next "## " heading)
-drop_section <- function(lines, heading) {
-  start <- which(lines == paste("##", heading))
-  if (!length(start)) return(lines)
-  later <- grep("^## ", lines)
-  end <- c(later[later > start], length(lines) + 1)[1] - 1
-  lines[-(start:end)]
-}
-
-# Input:  lines, and a regular expression for the first line of a paragraph
-# Output: the lines without that paragraph (and the blank line after it)
-drop_paragraph <- function(lines, first) {
-  start <- grep(first, lines)[1]
-  if (is.na(start)) return(lines)
-  blank <- which(!nzchar(trimws(lines)))
-  end <- c(blank[blank > start], length(lines))[1]
-  lines[-(start:end)]
-}
-
-# Input:  lines, and a regular expression for the first line of a block
-#         (a paragraph, or a heading plus everything up to the next "## ")
-# Output: the lines with that block wrapped in <div class="...">
-wrap_block <- function(lines, first, class, section = FALSE) {
-  start <- grep(first, lines)[1]
-  if (is.na(start)) return(lines)
-  if (section) {
-    later <- grep("^## ", lines)
-    end <- c(later[later > start], length(lines) + 1)[1] - 1
-    start <- start + 1   # keep the heading outside the box
-  } else {
-    blank <- which(!nzchar(trimws(lines)))
-    end <- c(blank[blank > start], length(lines) + 1)[1] - 1
+# Input:  text of pkgdown/home.md
+# Output: the text without notes for editors (<!-- ... -->); each note is
+#         replaced by its line breaks, so line numbers stay the same
+drop_notes <- function(text) {
+  m <- gregexpr("(?s)<!--.*?-->", text, perl = TRUE)
+  regmatches(text, m) <- lapply(regmatches(text, m), function(x) gsub("[^\n]", "", x))
+  if (grepl("<!--", text, fixed = TRUE)) {
+    stop("pkgdown/home.md has a note (<!--) without a closing -->.", call. = FALSE)
   }
-  c(lines[seq_len(start - 1)],
-    paste0('<div class="', class, '">'), "", lines[start:end], "", "</div>",
-    lines[-seq_len(end)])
+  text
 }
 
-# Input:  lines of a README or guide
+# Input:  the built home page (docs-build/index.html), the home page source
+#         lines, and the guide and website page files
+# Output: none; stops if a link goes to a section of the home page that it
+#         doesn't have: "](#name)" in pkgdown/home.md, or "../README.md#name"
+#         in a guide or page (on the website, that link goes to the home page)
+check_home_sections <- function(index_html, home, files) {
+  html <- paste(readLines(index_html, encoding = "UTF-8"), collapse = "\n")
+  ids <- sub('^id="(.*)"$', "\\1", regmatches(html, gregexpr('id="[^"]+"', html))[[1]])
+  sources <- c(list("pkgdown/home.md" = home),
+               setNames(lapply(files, readLines, encoding = "UTF-8"), files))
+  for (file in names(sources)) {
+    text <- paste(sources[[file]], collapse = "\n")
+    pattern <- if (file == "pkgdown/home.md") "\\]\\(#[^)[:space:]]+\\)" else "README\\.md#[^)[:space:]]+"
+    wanted <- unique(sub("\\)$", "", sub("^.*#", "", regmatches(text, gregexpr(pattern, text))[[1]])))
+    missing <- setdiff(wanted, ids)
+    if (length(missing)) {
+      stop(file, " links to the section #", missing[1], " of the home page, ",
+           "but the home page has no heading with that link name. Check the ",
+           "heading in pkgdown/home.md, or change the link.", call. = FALSE)
+    }
+  }
+}
+
+# Input:  lines of a guide
 # Output: the lines with GitHub notes (a quote starting with "> [!NOTE]",
 #         "> [!TIP]", "> [!IMPORTANT]", "> [!WARNING]" or "> [!CAUTION]",
 #         which GitHub shows as a colored box) as callout boxes, since
@@ -216,7 +178,7 @@ guide_cards <- function(lines) {
     "^- \\*\\*\\[(.+?)\\]\\(articles/([a-z-]+)\\.html\\):\\*\\* (.+)$", items))
 
   cards <- vapply(parts, function(p) {
-    if (length(p) != 4) stop("Couldn't read the guide list in README.md: ", items[1])
+    if (length(p) != 4) stop("Couldn't read the guide list in pkgdown/home.md: ", items[1])
     badge <- if (p[3] %in% names(GUIDE_BADGES)) GUIDE_BADGES[[p[3]]] else "Guide"
     badge_class <- if (badge %in% c("Optional", "Help")) "ev-badge ev-badge-optional" else "ev-badge"
     text <- p[4]
@@ -232,73 +194,62 @@ guide_cards <- function(lines) {
     as.vector(rbind(cards, "")), "</div>", lines[-seq_len(end)])
 }
 
-# Input:  home page lines
-# Output: the lines with the first paragraph under the title made a larger
-#         introduction, followed by the GitHub button and the START_HERE box
-home_intro <- function(lines) {
-  title <- grep("^# ", lines)[1]
-  start <- which(nzchar(trimws(lines)) & seq_along(lines) > title)[1]
-  blank <- which(!nzchar(trimws(lines)))
-  end <- blank[blank > start][1] - 1
-  c(lines[seq_len(start - 1)],
-    '<div class="ev-lead">', "", lines[start:end], "", "</div>", "",
-    github_button(), "",
-    '<div class="ev-callout ev-start">',
-    '<p class="ev-callout-label">Start here</p>', "",
-    START_HERE, "", "</div>",
-    lines[-seq_len(end)])
-}
-
 build_guide_site <- function() {
   if (!file.exists("DESCRIPTION") || !dir.exists("guides")) {
     stop("Run this from the top folder of the epiviewVPD repository.")
   }
   if (dir.exists("vignettes") || file.exists("pkgdown/index.md")) {
     stop("vignettes/ or pkgdown/index.md already exists. Both are made and ",
-         "deleted by this script; delete them (README.md and guides/ hold ",
-         "the real text) and run again.")
+         "deleted by this script; delete them (pkgdown/home.md, guides/ and ",
+         "pkgdown/pages/ hold the real text) and run again.")
+  }
+  if (!file.exists("pkgdown/home.md")) {
+    stop("pkgdown/home.md (the website's home page) is missing.")
   }
   if (!requireNamespace("pkgdown", quietly = TRUE)) {
     stop('Install pkgdown first: install.packages("pkgdown")')
   }
 
-  guide_names <- sub("\\.md$", "", list.files("guides", pattern = "\\.md$"))
-  guide_pattern <- paste(guide_names, collapse = "|")
+  guides <- list.files("guides", pattern = "\\.md$", full.names = TRUE)
+  pages <- list.files("pkgdown/pages", pattern = "\\.md$", full.names = TRUE)
+  page_names <- sub("\\.md$", "", basename(c(guides, pages)))
+  if (anyDuplicated(page_names)) {
+    stop("A guide and a website page share the name ",
+         page_names[anyDuplicated(page_names)], ".md; rename one of them.")
+  }
+  page_pattern <- paste(page_names, collapse = "|")
 
   dir.create("vignettes")
   on.exit(unlink(c("vignettes", "pkgdown/index.md", "docs-build"), recursive = TRUE),
           add = TRUE)
 
-  # Home page: README.md with its links changed to the website's pages.
-  # guides/name.md -> articles/name.html, man/figures -> reference/figures.
-  home <- readLines("README.md", encoding = "UTF-8")
-  home <- gsub(paste0("\\]\\(guides/(", guide_pattern, ")\\.md"), "](articles/\\1.html", home)
+  # Home page: pkgdown/home.md with its links changed to the website's pages.
+  # guides/name.md and pages/name.md -> articles/name.html,
+  # man/figures -> reference/figures. Notes for editors are left out.
+  home <- readLines("pkgdown/home.md", encoding = "UTF-8")
+  home <- strsplit(drop_notes(paste(home, collapse = "\n")), "\n", fixed = TRUE)[[1]]
+  home_source <- home
+  home <- gsub(paste0("\\]\\((guides|pages)/(", page_pattern, ")\\.md"), "](articles/\\2.html", home)
+  home <- gsub("(#[a-z_]+?)(csv|geojson)\\)", "\\1-\\2)", home, perl = TRUE)
   home <- gsub("man/figures/", "reference/figures/", home, fixed = TRUE)
   home <- gsub("](LICENSE.md)", "](LICENSE.html)", home, fixed = TRUE)
-  home <- website_wording(home)
-  home <- drop_section(home, "What's in this repository")
-  # The "Start here" box says the same
-  home <- drop_paragraph(home, "^This website describes how to install")
-  check_no_readme(home, "README.md")
+  check_no_readme(home, "pkgdown/home.md")
   home <- github_alerts(home)
-  home <- home_intro(home)
   home <- guide_cards(home)
-  home <- wrap_block(home, "^It is recommended", "ev-callout")
-  home <- wrap_block(home, "^## Questions or problems", "ev-callout", section = TRUE)
   writeLines(home, "pkgdown/index.md", useBytes = TRUE)
 
-  # Guides: guides/name.md -> vignettes/name.Rmd. The first "# " line becomes
-  # the page title. Links to other guides (.md) become links to their pages
-  # (.html), links to the README go to the home page, and screenshots point
-  # to where pkgdown puts man/figures.
-  for (guide in list.files("guides", pattern = "\\.md$", full.names = TRUE)) {
+  # Guides and website pages: name.md -> vignettes/name.Rmd. The first "# "
+  # line becomes the page title. Links to other guides or pages (.md) become
+  # links to their pages (.html), links to the README go to the home page,
+  # and screenshots point to where pkgdown puts man/figures.
+  for (guide in c(guides, pages)) {
     lines <- readLines(guide, encoding = "UTF-8")
     title_line <- grep("^# ", lines)[1]
     if (is.na(title_line)) stop(guide, " has no '# Title' line.")
     title <- sub("^# ", "", lines[title_line])
     body <- lines[-title_line]
 
-    body <- gsub(paste0("\\]\\((", guide_pattern, ")\\.md"), "](\\1.html", body)
+    body <- gsub(paste0("\\]\\((", page_pattern, ")\\.md"), "](\\1.html", body)
     body <- gsub("](../README.md", "](../index.html", body, fixed = TRUE)
     body <- gsub("](../man/figures/", "](../reference/figures/", body, fixed = TRUE)
     # Headings named after files, such as `cases.csv`: GitHub's anchor is
@@ -330,12 +281,16 @@ build_guide_site <- function() {
     override = list(destination = "docs-build", "llm-docs" = FALSE),
     preview = FALSE, new_process = TRUE
   )
+  check_home_sections("docs-build/index.html", home_source, c(guides, pages))
 
-  # Each guide page has a "Source:" link; point it at guides/name.md, since
-  # vignettes/ exists only during the build.
-  for (page in file.path("docs-build/articles", paste0(guide_names, ".html"))) {
+  # Each guide or website page has a "Source:" link; point it at the real
+  # file (guides/name.md or pkgdown/pages/name.md), since vignettes/ exists
+  # only during the build.
+  for (src in c(guides, pages)) {
+    name <- sub("\\.md$", "", basename(src))
+    page <- file.path("docs-build/articles", paste0(name, ".html"))
     html <- readLines(page, encoding = "UTF-8")
-    html <- gsub(paste0("vignettes/(", guide_pattern, ")\\.Rmd"), "guides/\\1.md", html)
+    html <- gsub(paste0("vignettes/", name, ".Rmd"), src, html, fixed = TRUE)
     writeLines(html, page, useBytes = TRUE)
   }
 

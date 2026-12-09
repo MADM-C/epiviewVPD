@@ -100,17 +100,25 @@ reopen RStudio, and run the two installation lines before running any
 other code.</td>
 </tr>
 <tr class="even">
+<td>
+<code>Problems in the settings file ... config/template.R</code> or
+<code>could not find function</code> right after updating
+epiviewVPD</td>
+<td>An older version of epiviewVPD is still loaded in the R session.
+Restart R and run the code again.</td>
+</tr>
+<tr class="odd">
 <td><code>this R is version ..., package 'epiviewVPD' requires R &gt;= 4.5.0</code></td>
 <td>Install R version 4.5 or newer.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>dependencies ... are not available for package 'epiviewVPD'</code></td>
 <td>A required package did not install. Scroll up to the first error
 message and check whether it appears in this table. If your R version is
 older than 4.5, install R version 4.5 or newer. You can check your
 version with <code>R.version.string</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>there is no package called 'remotes'</code></td>
 <td>Run <code>install.packages("remotes")</code> first.</td>
 </tr>
@@ -370,7 +378,7 @@ problem.</li>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michala Carlson.</p>
+  <p>Developed by MADMC.</p>
 </div>
 
 <div class="pkgdown-footer-right">

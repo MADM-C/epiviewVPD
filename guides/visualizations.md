@@ -28,23 +28,18 @@ build_coverage_map(data$counties)
 # Map of historical cases
 build_cases_map(data$cases, data$counties)
 
-# Map of the schools in one county
-build_facility_map(
-  schools = data$schools,
-  counties = data$counties,
-  selected_county = data$counties$county_name[1],
-  point_type = "Schools"
-)
-
 # Cases by year, statewide
 plot_epicurve(data$cases, counties = data$counties)
 
 # Case summary table, statewide
 render_cases_gt(data$cases, counties = data$counties)
 
-# School coverage table
+# School coverage table for all supplied counties
 build_coverage_table(schools = data$schools, table_type = "school")
 ```
+
+For a map and table for the same county, see [Create a school vaccination
+coverage summary for one county](#create-a-school-vaccination-coverage-summary-for-one-county).
 
 For function arguments and additional options, use the function’s help page
 (e.g. `?build_cases_map`). To list the package’s documented functions, run:
@@ -73,6 +68,53 @@ save_map(coverage_map, "outputs/coverage-map.html")
 
 coverage_table <- build_coverage_table(schools = data$schools, table_type = "school")
 save_table(coverage_table, "outputs/school-coverage.html")
+```
+
+## Create a school vaccination coverage summary for one county
+
+Load the artificial data and choose a county by name or from the school data.
+Use the same county for the map and the table. When typing a county name, match
+the spelling and capitalization in the data. Run
+`sort(unique(data$schools$county_name))` to see the available names.
+
+```r
+library(epiviewVPD)
+data <- load_app_data(example_data_dir())
+
+# Choose a county by name.
+county <- "Abbotsmere"
+
+# Or remove the # to use the county of the first school in the example data.
+# county <- data$schools$county_name[1]
+
+school_map <- build_facility_map(
+  schools = data$schools,
+  counties = data$counties,
+  selected_county = county,
+  point_type = "Schools",
+  settings = list(map = list(basemap = NULL))
+)
+school_map
+
+school_table <- build_coverage_table(
+  schools = data$schools,
+  table_type = "school",
+  selected_county = county
+)
+school_table
+```
+
+The map shows where schools are located and uses color to indicate reported
+vaccination coverage. The table shows each school's reported coverage and
+enrollment, which are easier to compare side by side. The map uses the bundled
+county boundary with background tiles turned off so this example works offline.
+
+Save both outputs as HTML files:
+
+```r
+dir.create("outputs", showWarnings = FALSE)
+save_map(school_map, "outputs/county-school-map.html")
+save_table(school_table, "outputs/county-school-coverage.html")
 ```
 
 ## Use your own data

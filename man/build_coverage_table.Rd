@@ -38,3 +38,13 @@ A gt table.
 \description{
 Build a vaccination coverage summary table
 }
+\examples{
+data <- load_app_data(example_data_dir())
+
+# Summarize school vaccination coverage for the selected county.
+build_coverage_table(
+  schools = data$schools,
+  table_type = "school",
+  selected_county = "Abbotsmere"
+)
+}

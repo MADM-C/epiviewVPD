@@ -46,6 +46,15 @@ coverage_display <- function(x) {
 #' @param notes Configured source notes.
 #' @param bands Coverage color bands.
 #' @return A gt table.
+#' @examples
+#' data <- load_app_data(example_data_dir())
+#'
+#' # Summarize school vaccination coverage for the selected county.
+#' build_coverage_table(
+#'   schools = data$schools,
+#'   table_type = "school",
+#'   selected_county = "Abbotsmere"
+#' )
 #' @export
 build_coverage_table <- function(schools = NULL, facilities = NULL, districts = NULL,
                                  table_type = c("school", "childcare"),

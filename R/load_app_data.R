@@ -182,6 +182,12 @@ mask_not_reported <- function(x) {
 #'   a blank or withheld count stays unknown under either setting.
 #' @return A named list of typed data objects, including empty objects for unused
 #'   layers. The cases table has the missing_records setting attached.
+#' @examples
+#' data <- load_app_data(example_data_dir())
+#'
+#' # Preview the county and school names.
+#' head(data$counties$county_name)
+#' head(data$schools$school_name)
 #' @export
 load_app_data <- function(data_dir, suppressed_offset = 1, redacted_codes = character(0),
                           geography = list(state = NULL, district_type = "unified", year = NULL),

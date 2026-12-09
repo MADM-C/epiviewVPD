@@ -247,6 +247,35 @@ the county map</td>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>counties.csv</code> with the
+required variables. Each row is one county:</p>
+<table class="table">
+<thead><tr class="header">
+<th>county_name</th>
+<th>enroll</th>
+<th>full_vax_pct</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Abbotsmere</td>
+<td>1528</td>
+<td>92.5</td>
+</tr>
+<tr class="even">
+<td>Alderfield</td>
+<td>2850</td>
+<td>84.8</td>
+</tr>
+<tr class="odd">
+<td>Alderglade</td>
+<td>4065</td>
+<td>92.7</td>
+</tr>
+</tbody>
+</table>
+<p>Optional variables are added as additional columns. Enter percentages
+from 0 to 100, such as <code>92.5</code>. A value of <code>0.925</code>
+is interpreted as less than 1%.</p>
 </div>
 <div class="section level3">
 <h3 id="schools-csv">
@@ -375,12 +404,63 @@ name</td>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>schools.csv</code> with the
+required variables. Each row is one school:</p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th>school_id</th>
+<th>school_name</th>
+<th>latitude</th>
+<th>longitude</th>
+<th>enroll</th>
+<th>full_vax_pct</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>S00002</td>
+<td>Foxbrook Middle School</td>
+<td>49.297107</td>
+<td>-112.523407</td>
+<td>553</td>
+<td>93.1</td>
+</tr>
+<tr class="even">
+<td>S00011</td>
+<td>Glenford Elementary</td>
+<td>48.571342</td>
+<td>-111.741229</td>
+<td>1309</td>
+<td>59.3</td>
+</tr>
+<tr class="odd">
+<td>S00013</td>
+<td>Silverfield Elementary</td>
+<td>48.745945</td>
+<td>-111.574723</td>
+<td>746</td>
+<td>92.8</td>
+</tr>
+</tbody>
+</table>
+<p>Enter <code>latitude</code> and <code>longitude</code> in decimal
+degrees, as in the example, not in degrees and minutes. Longitudes in
+the United States are negative. Optional variables are added as
+additional columns.</p>
 </div>
 <div class="section level3">
 <h3 id="cases-csv">
 <code>cases.csv</code><a class="anchor" aria-label="anchor" href="#cases-csv"></a>
 </h3>
-<p>One row per county, year, and age group.</p>
+<p>One row per county and year. If the optional <code>age_group</code>
+variable is included, one row per county, year, and age group.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -418,6 +498,72 @@ name</td>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>cases.csv</code> with the optional
+<code>age_group</code> variable. Each row is the number of cases in one
+county, in one year, in one age group:</p>
+<table class="table">
+<thead><tr class="header">
+<th>county_name</th>
+<th>year</th>
+<th>n_cases</th>
+<th>age_group</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Quillcrest</td>
+<td>2023</td>
+<td>2</td>
+<td>0-4</td>
+</tr>
+<tr class="even">
+<td>Quillcrest</td>
+<td>2023</td>
+<td>1</td>
+<td>5-11</td>
+</tr>
+<tr class="odd">
+<td>Quillcrest</td>
+<td>2024</td>
+<td>3</td>
+<td>0-4</td>
+</tr>
+<tr class="even">
+<td>Elderdale</td>
+<td>2023</td>
+<td>1</td>
+<td>Unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The following example shows the same cases without the optional
+<code>age_group</code> variable, with one row per county and year:</p>
+<table class="table">
+<thead><tr class="header">
+<th>county_name</th>
+<th>year</th>
+<th>n_cases</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Quillcrest</td>
+<td>2023</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Quillcrest</td>
+<td>2024</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Elderdale</td>
+<td>2023</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Each year is a separate row, not a separate column. A county and year
+with no cases does not need a row; by default, it is treated as having
+zero cases (see <strong>Missing records</strong> below).</p>
 <ul>
 <li>
 <strong>Unique records:</strong> Do not include multiple rows for
@@ -530,6 +676,55 @@ blank</td>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>facilities.csv</code> with the
+required variables. Each row is one child care program:</p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th>facility_id</th>
+<th>facility_name</th>
+<th>latitude</th>
+<th>longitude</th>
+<th>enroll</th>
+<th>full_vax_pct</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>746141</td>
+<td>Prairie Early Learning</td>
+<td>48.860284</td>
+<td>-112.015938</td>
+<td>29</td>
+<td>86.4</td>
+</tr>
+<tr class="even">
+<td>601743</td>
+<td>Brookside Family Child Care</td>
+<td>49.176601</td>
+<td>-111.990951</td>
+<td>81</td>
+<td>87.1</td>
+</tr>
+<tr class="odd">
+<td>255729</td>
+<td>Bearhaven Learning Center</td>
+<td>48.854521</td>
+<td>-113.315535</td>
+<td>171</td>
+<td>84.3</td>
+</tr>
+</tbody>
+</table>
+<p>Enter <code>latitude</code> and <code>longitude</code> as in
+<code>schools.csv</code>. Optional variables are added as additional
+columns.</p>
 </div>
 <div class="section level3">
 <h3 id="grades-csv">
@@ -599,6 +794,46 @@ row.</p>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>grades.csv</code> with the required
+variables for one high school. Each row is one grade in one school:</p>
+<table class="table">
+<thead><tr class="header">
+<th>school_id</th>
+<th>grade</th>
+<th>enroll</th>
+<th>full_vax_pct</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>S00003</td>
+<td>9</td>
+<td>262</td>
+<td>85.0</td>
+</tr>
+<tr class="even">
+<td>S00003</td>
+<td>10</td>
+<td>277</td>
+<td>91.5</td>
+</tr>
+<tr class="odd">
+<td>S00003</td>
+<td>11</td>
+<td>293</td>
+<td>78.9</td>
+</tr>
+<tr class="even">
+<td>S00003</td>
+<td>12</td>
+<td>303</td>
+<td>91.7</td>
+</tr>
+</tbody>
+</table>
+<p>Each school has one row for each grade it serves. The
+<code>school_id</code> matches the school’s <code>school_id</code> in
+<code>schools.csv</code>. Optional variables are added as additional
+columns.</p>
 </div>
 <div class="section level3">
 <h3 id="districts-csv">
@@ -653,6 +888,41 @@ row.</p>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>districts.csv</code> with the
+required variables. Each row is one school district:</p>
+<table class="table">
+<thead><tr class="header">
+<th>district_id</th>
+<th>district_name</th>
+<th>enroll</th>
+<th>full_vax_pct</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>0001</td>
+<td>Sample School District 0001</td>
+<td>1355</td>
+<td>87.9</td>
+</tr>
+<tr class="even">
+<td>0002</td>
+<td>Sample School District 0002</td>
+<td>1555</td>
+<td>92.9</td>
+</tr>
+<tr class="odd">
+<td>0003</td>
+<td>Sample School District 0003</td>
+<td>613</td>
+<td>68.5</td>
+</tr>
+</tbody>
+</table>
+<p>Keep any leading zeros in <code>district_id</code>
+(<code>0001</code>, not <code>1</code>). The artificial data uses its
+own district boundaries, so its IDs are short; with Census boundaries,
+<code>district_id</code> is the 7-character Census district code (see <a href="#school-districts-matching">School districts matching</a>).
+Optional variables are added as additional columns.</p>
 </div>
 <div class="section level3">
 <h3 id="healthcare_centers-csv">
@@ -680,6 +950,34 @@ row.</p>
 </tr>
 </tbody>
 </table>
+<p>The following example shows <code>healthcare_centers.csv</code>. Each
+row is one healthcare location:</p>
+<table class="table">
+<thead><tr class="header">
+<th>name</th>
+<th>latitude</th>
+<th>longitude</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Sample Health Center 01</td>
+<td>47.857574</td>
+<td>-113.187721</td>
+</tr>
+<tr class="even">
+<td>Sample Health Center 02</td>
+<td>44.835665</td>
+<td>-113.721134</td>
+</tr>
+<tr class="odd">
+<td>Sample Health Center 03</td>
+<td>48.705036</td>
+<td>-113.280368</td>
+</tr>
+</tbody>
+</table>
+<p>Enter <code>latitude</code> and <code>longitude</code> as in
+<code>schools.csv</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="county_boundaries-geojson">
@@ -937,7 +1235,7 @@ the appropriate geocoordinate reference system):</p>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michala Carlson.</p>
+  <p>Developed by MADMC.</p>
 </div>
 
 <div class="pkgdown-footer-right">

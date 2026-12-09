@@ -6,14 +6,16 @@
 \alias{epiviewVPD-package}
 \title{epiviewVPD: Dashboard of Facility Vaccine Coverage and Vaccine-Preventable Disease Cases}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 A suite of different visualization options for vaccination coverage in schools, childcares, or other facilities/geographic units, built by the Midwest Analytics and Disease Modeling Center (MADMC). Originally made for measles and MMR coverage in Minnesota, it has been generalized to allow multiple geographic areas and jurisdictions to run with their own data. An optional RShiny wrapper is also included, to make more interconnected visualizations.
 }
 \author{
-\strong{Maintainer}: Michala Carlson \email{madmc@umn.edu}
+\strong{Maintainer}: MADMC \email{madmc@umn.edu}
 
 Authors:
 \itemize{
-  \item Michala Carlson \email{madmc@umn.edu}
+  \item MADMC \email{madmc@umn.edu}
 }
 
 }
