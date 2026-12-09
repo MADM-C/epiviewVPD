@@ -182,7 +182,7 @@ New to R?
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"MADM-C/epiviewVPD"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
 <p>The first line installs remotes, a tool for installing R packages from GitHub. The second installs epiviewVPD and all additional R packages needed for epiviewVPD to run. The first install can take several minutes if none of the required R packages have been previously installed. If prompted to install packages from source, enter <code>no</code>.</p>
-<p>To update epiviewVPD, rerun the <code>install_github()</code> command. For installation errors, see <a href="articles/troubleshooting.html#installation">Installation</a> in the Troubleshooting guide.</p>
+<p>To update epiviewVPD, restart R and rerun the <code>install_github()</code> command before running any other code. If epiviewVPD was loaded when it was updated, restart R again before using it. For installation errors, see <a href="articles/troubleshooting.html#installation">Installation</a> in the Troubleshooting guide.</p>
 </div>
 </div>
 <div class="section level2">
@@ -242,7 +242,7 @@ New to R?
 </tr>
 <tr>
 <td><code>cases.csv</code></td>
-<td>County, year, and age group</td>
+<td>County and year</td>
 <td>
 <code>county_fips</code> or <code>county_name</code>, <code>year</code>, <code>n_cases</code>
 </td>
@@ -360,7 +360,7 @@ New to R?
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Michala Carlson <br><small class="roles"> Author, maintainer </small>   </li>
+<li>MADMC <br><small class="roles"> Author, maintainer </small>   </li>
 </ul>
 </div>
 
@@ -369,7 +369,7 @@ New to R?
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Michala Carlson.</p>
+  <p>Developed by MADMC.</p>
 </div>
 
 <div class="pkgdown-footer-right">

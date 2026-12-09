@@ -51,6 +51,18 @@ One row per county for one reporting period.
 | `frl_eligible_pct` | Optional | Percent eligible for free or reduced-price meals |
 | `reporting_status` | Optional | `reported` or `not_reported` |
 
+The following example shows `counties.csv` with the required variables. Each
+row is one county:
+
+| county_name | enroll | full_vax_pct |
+|---|---|---|
+| Abbotsmere | 1528 | 92.5 |
+| Alderfield | 2850 | 84.8 |
+| Alderglade | 4065 | 92.7 |
+
+Optional variables are added as additional columns. Enter percentages from 0
+to 100, such as `92.5`. A value of `0.925` is interpreted as less than 1%.
+
 ### `schools.csv`
 
 One row per school.
@@ -76,9 +88,23 @@ One row per school.
 | `address` | Optional | School address, used to differentiate between schools with the same name |
 | `reporting_status` | Optional | `reported` or `not_reported` |
 
+The following example shows `schools.csv` with the required variables. Each
+row is one school:
+
+| school_id | school_name | latitude | longitude | enroll | full_vax_pct |
+|---|---|---|---|---|---|
+| S00002 | Foxbrook Middle School | 49.297107 | -112.523407 | 553 | 93.1 |
+| S00011 | Glenford Elementary | 48.571342 | -111.741229 | 1309 | 59.3 |
+| S00013 | Silverfield Elementary | 48.745945 | -111.574723 | 746 | 92.8 |
+
+Enter `latitude` and `longitude` in decimal degrees, as in the example, not in
+degrees and minutes. Longitudes in the United States are negative. Optional
+variables are added as additional columns.
+
 ### `cases.csv`
 
-One row per county, year, and age group.
+One row per county and year. If the optional `age_group` variable is
+included, one row per county, year, and age group.
 
 | Variable | Requirement | Description |
 |---|---|---|
@@ -86,6 +112,30 @@ One row per county, year, and age group.
 | `year` | Required | Calendar year; cannot be blank |
 | `n_cases` | Required | Number of cases |
 | `age_group` | Optional | A label such as `0-4` or `Unknown` |
+
+The following example shows `cases.csv` with the optional `age_group`
+variable. Each row is the number of cases in one county, in one year, in one
+age group:
+
+| county_name | year | n_cases | age_group |
+|---|---|---|---|
+| Quillcrest | 2023 | 2 | 0-4 |
+| Quillcrest | 2023 | 1 | 5-11 |
+| Quillcrest | 2024 | 3 | 0-4 |
+| Elderdale | 2023 | 1 | Unknown |
+
+The following example shows the same cases without the optional `age_group`
+variable, with one row per county and year:
+
+| county_name | year | n_cases |
+|---|---|---|
+| Quillcrest | 2023 | 3 |
+| Quillcrest | 2024 | 3 |
+| Elderdale | 2023 | 1 |
+
+Each year is a separate row, not a separate column. A county and year with no
+cases does not need a row; by default, it is treated as having zero cases (see
+**Missing records** below).
 
 - **Unique records:** Do not include multiple rows for the same county, year,
   and age group.
@@ -124,6 +174,18 @@ One row per child care program.
 | `county_fips`, `county_name` | Optional | The facility's county. Found from the coordinates if both are blank |
 | `reporting_status` | Optional | `reported` or `not_reported` |
 
+The following example shows `facilities.csv` with the required variables.
+Each row is one child care program:
+
+| facility_id | facility_name | latitude | longitude | enroll | full_vax_pct |
+|---|---|---|---|---|---|
+| 746141 | Prairie Early Learning | 48.860284 | -112.015938 | 29 | 86.4 |
+| 601743 | Brookside Family Child Care | 49.176601 | -111.990951 | 81 | 87.1 |
+| 255729 | Bearhaven Learning Center | 48.854521 | -113.315535 | 171 | 84.3 |
+
+Enter `latitude` and `longitude` as in `schools.csv`. Optional variables are
+added as additional columns.
+
 ### `grades.csv`
 
 One row per grade in each school. Don't include an all-grades row.
@@ -139,6 +201,20 @@ One row per grade in each school. Don't include an all-grades row.
 | `medical_pct`, `nonmedical_pct` | Optional | Percent with medical or nonmedical exemptions |
 | `reporting_status` | Optional | `reported` or `not_reported` |
 
+The following example shows `grades.csv` with the required variables for one
+high school. Each row is one grade in one school:
+
+| school_id | grade | enroll | full_vax_pct |
+|---|---|---|---|
+| S00003 | 9 | 262 | 85.0 |
+| S00003 | 10 | 277 | 91.5 |
+| S00003 | 11 | 293 | 78.9 |
+| S00003 | 12 | 303 | 91.7 |
+
+Each school has one row for each grade it serves. The `school_id` matches the
+school's `school_id` in `schools.csv`. Optional variables are added as
+additional columns.
+
 ### `districts.csv`
 
 One row per school district.
@@ -152,6 +228,21 @@ One row per school district.
 | `full_vax` | Optional | Number fully vaccinated |
 | `reporting_status` | Optional | `reported` or `not_reported` |
 
+The following example shows `districts.csv` with the required variables. Each
+row is one school district:
+
+| district_id | district_name | enroll | full_vax_pct |
+|---|---|---|---|
+| 0001 | Sample School District 0001 | 1355 | 87.9 |
+| 0002 | Sample School District 0002 | 1555 | 92.9 |
+| 0003 | Sample School District 0003 | 613 | 68.5 |
+
+Keep any leading zeros in `district_id` (`0001`, not `1`). The artificial data
+uses its own district boundaries, so its IDs are short; with Census boundaries,
+`district_id` is the 7-character Census district code (see [School districts
+matching](#school-districts-matching)). Optional variables are added as
+additional columns.
+
 ### `healthcare_centers.csv`
 
 One row per location.
@@ -160,6 +251,17 @@ One row per location.
 |---|---|---|
 | `name` | Required | The facility name to display |
 | `latitude`, `longitude` | Required | Decimal degrees. Can't be blank |
+
+The following example shows `healthcare_centers.csv`. Each row is one
+healthcare location:
+
+| name | latitude | longitude |
+|---|---|---|
+| Sample Health Center 01 | 47.857574 | -113.187721 |
+| Sample Health Center 02 | 44.835665 | -113.721134 |
+| Sample Health Center 03 | 48.705036 | -113.280368 |
+
+Enter `latitude` and `longitude` as in `schools.csv`.
 
 ### `county_boundaries.geojson`
 

@@ -1,4 +1,4 @@
-pandoc: 3.7.0.2
+pandoc: '3.10'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
@@ -7,7 +7,7 @@ articles:
   settings: settings.html
   troubleshooting: troubleshooting.html
   visualizations: visualizations.html
-last_built: 2026-12-04T17:14Z
+last_built: 2026-12-09T17:54Z
 urls:
   reference: https://madm-c.github.io/epiviewVPD/reference
   article: https://madm-c.github.io/epiviewVPD/articles

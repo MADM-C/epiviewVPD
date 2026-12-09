@@ -129,7 +129,7 @@ CSV files:
 |---|---|---|
 | `counties.csv` | County | `county_fips` or `county_name`, `enroll`, `full_vax_pct` |
 | `schools.csv` | School | `school_id`, `school_name`, `latitude`, `longitude`, `enroll`, `full_vax_pct` |
-| `cases.csv` | County, year, and age group | `county_fips` or `county_name`, `year`, `n_cases` |
+| `cases.csv` | County and year | `county_fips` or `county_name`, `year`, `n_cases` |
 
 File and variable names must match exactly, including capitalization. See the
 [Format Data](guides/data-format.md) guide for variable definitions and
