@@ -154,7 +154,7 @@ list(
   # CHANGE: notes on your data sources (where boundaries come from, etc.)
   data_notes = c(
     "Vaccination rates reflect annual school and child care immunization reports and may be incomplete for certain facilities or counties.",
-    "To protect privacy, data blurring standards were used. Data blurring involves reporting a range of vaccination coverage rather than a precise percentage. For example, schools or school districts that report all or almost all of their students being fully vaccinated have vaccination rates displayed as >95% or >98%. The range reported depends on the number of students enrolled in the school or school district. Data blurring is used to limit sharing private health information on individuals."
+    "To protect privacy, some vaccination coverage data may be blurred. Data blurring is used to limit sharing private health information on individuals."
   ),
   # CHANGE (optional): coverage cutoffs and colors, lowest band first. Used
   # for the maps, school and child care dots, grade bars, tables, reports,
