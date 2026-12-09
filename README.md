@@ -76,9 +76,10 @@ epiviewVPD to run. The first install can take several minutes if none of the
 required R packages have been previously installed. If prompted to install
 packages from source, enter `no`.
 
-To update epiviewVPD, rerun the `install_github()` command. For installation
-errors, see [Installation](guides/troubleshooting.md#installation) in the
-Troubleshooting guide.
+To update epiviewVPD, restart R and rerun the `install_github()` command before
+running any other code. If epiviewVPD was loaded when it was updated, restart R
+again before using it. For installation errors, see [Installation](guides/troubleshooting.md#installation) in the Troubleshooting 
+guide.
 
 ## Try the artificial data
 
